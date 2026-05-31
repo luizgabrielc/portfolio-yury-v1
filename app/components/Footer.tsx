@@ -19,7 +19,7 @@ export default function Footer({
         className={`flex items-center gap-6 md:gap-12 font-bootzy text-white ${className}`}
       >
         <Link
-          href="mailto:placeholder@email.com"
+          href="mailto:artdoyury@gmail.com"
           target="_blank"
           rel="noopener noreferrer"
           className="text-xs tracking-[0.15em] uppercase hover:opacity-70 transition-opacity"
@@ -27,7 +27,7 @@ export default function Footer({
           LET&apos;S CREATE TOGETHER
         </Link>
         <Link
-          href="https://linkedin.com/in/placeholder"
+          href="https://linkedin.com/in/hyagoyury"
           target="_blank"
           rel="noopener noreferrer"
           className="text-xs tracking-[0.15em] uppercase hover:opacity-70 transition-opacity"
@@ -45,7 +45,7 @@ export default function Footer({
         className={`flex items-center justify-between font-bootzy ${className}`}
       >
         <Link
-          href="https://behance.net/placeholder"
+          href="https://behance.net/hyagoyury"
           target="_blank"
           rel="noopener noreferrer"
           className="text-xs tracking-[0.15em] uppercase text-[#010103] hover:opacity-70 transition-opacity"
