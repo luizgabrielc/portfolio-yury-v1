@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Header from "../../components/Header";
 import {
   projects,
@@ -7,6 +6,7 @@ import {
   getOtherProjects,
 } from "../../data/projects";
 import ProjectCard from "../../components/ProjectCard";
+import ProjectMedia from "../../components/ProjectMedia";
 import Link from "next/link";
 import MagnifyText from "../../components/MagnifyText";
 
@@ -57,31 +57,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Main image/video */}
         <section className="w-full">
           {project.media[0] && (
-            <div className="relative w-full aspect-video">
-              {project.media[0].type === "video" ? (
-                <video
-                  src={project.media[0].src}
-                  className="w-full h-full object-cover"
-                  controls
-                  playsInline
-                />
-              ) : project.media[0].type === "youtube" ? (
-                <iframe
-                  src={project.media[0].src}
-                  className="w-full h-full"
-                  allowFullScreen
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                />
-              ) : (
-                <Image
-                  src={project.media[0].src}
-                  alt={project.title}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              )}
-            </div>
+            <ProjectMedia media={project.media[0]} alt={project.title} hero />
           )}
         </section>
 
@@ -92,7 +68,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <span className="font-bootzy text-xs tracking-[0.15em] uppercase text-[#010103] mb-4 block">
                 / ABOUT THE PROJECT
               </span>
-              <div className="font-bootzy text-lg leading-relaxed text-[#010103]">
+              <div className="font-bootzy text-lg leading-relaxed text-[#010103] whitespace-pre-line">
                 {project.description}
               </div>
             </div>
@@ -101,14 +77,24 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 / CREDITS
               </span>
               <div className="font-bootzy text-lg text-[#010103] space-y-1">
-                <p>Client: {project.title.split(" ")[0]}</p>
-                <p>Art Director: Hyago Yury</p>
+                <p>Client: {project.client ?? project.title.split(" ")[0]}</p>
+                {project.credits ? (
+                  project.credits.map((credit) => (
+                    <p key={credit.role}>
+                      {credit.role}: {credit.name}
+                    </p>
+                  ))
+                ) : (
+                  <p>Art Director: Hyago Yury</p>
+                )}
               </div>
               <div className="mt-6">
                 <span className="font-bootzy text-xs tracking-[0.15em] uppercase text-[#010103] mb-2 block">
                   / YEAR
                 </span>
-                <p className="font-bootzy text-lg text-[#010103]">2025</p>
+                <p className="font-bootzy text-lg text-[#010103]">
+                  {project.year ?? "2025"}
+                </p>
               </div>
             </div>
           </div>
@@ -119,29 +105,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <section className="px-6 py-8 bg-[#f6f3ec]">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {project.media.slice(1).map((media, index) => (
-                <div key={index} className="relative aspect-video">
-                  {media.type === "video" ? (
-                    <video
-                      src={media.src}
-                      className="w-full h-full object-cover rounded"
-                      controls
-                      playsInline
-                    />
-                  ) : media.type === "youtube" ? (
-                    <iframe
-                      src={media.src}
-                      className="w-full h-full rounded"
-                      allowFullScreen
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    />
-                  ) : (
-                    <Image
-                      src={media.src}
-                      alt={`${project.title} - ${index + 2}`}
-                      fill
-                      className="object-cover rounded"
-                    />
-                  )}
+                <div
+                  key={index}
+                  className={media.layout === "wide" ? "md:col-span-2 lg:col-span-3" : ""}
+                >
+                  <ProjectMedia
+                    media={media}
+                    alt={`${project.title} - ${index + 2}`}
+                  />
                 </div>
               ))}
             </div>
