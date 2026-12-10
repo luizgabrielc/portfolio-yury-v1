@@ -7,7 +7,7 @@ import type { Project } from "../data/projects";
 interface ProjectCardProps {
   project: Project;
   index: number;
-  size?: "large" | "medium" | "small";
+  size?: "large" | "medium" | "small" | "wide";
 }
 
 export default function ProjectCard({ project, index, size = "medium" }: ProjectCardProps) {
@@ -15,6 +15,7 @@ export default function ProjectCard({ project, index, size = "medium" }: Project
     large: "row-span-2 aspect-[4/5]",
     medium: "aspect-[4/3]",
     small: "aspect-[4/3]",
+    wide: "aspect-[2/1]",
   };
 
   return (
@@ -42,7 +43,13 @@ export default function ProjectCard({ project, index, size = "medium" }: Project
           alt={project.title}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
-          sizes={size === "large" ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"}
+          sizes={
+            size === "wide"
+              ? "100vw"
+              : size === "large"
+                ? "(max-width: 768px) 100vw, 50vw"
+                : "(max-width: 768px) 100vw, 33vw"
+          }
         />
         
         {/* Hover overlay */}

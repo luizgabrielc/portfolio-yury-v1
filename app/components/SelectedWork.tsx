@@ -3,8 +3,8 @@ import { projects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
 
 export default function SelectedWork() {
-  // Get first 6 projects for the selected work section
-  const selectedProjects = projects.slice(0, 6);
+  // Get first 7 projects for the selected work section (6 in the grid + 1 wide)
+  const selectedProjects = projects.slice(0, 7);
 
   return (
     <section className="relative z-10 bg-[#f6f3ec] px-6 py-16">
@@ -70,6 +70,17 @@ export default function SelectedWork() {
               project={selectedProjects[5]}
               index={5}
               size="medium"
+            />
+          )}
+        </div>
+
+        {/* Row 4: 1 wide, full width */}
+        <div className="md:col-span-2 lg:col-span-3">
+          {selectedProjects[6] && (
+            <ProjectCard
+              project={selectedProjects[6]}
+              index={6}
+              size="wide"
             />
           )}
         </div>

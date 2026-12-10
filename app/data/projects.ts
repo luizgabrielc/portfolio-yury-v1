@@ -30,33 +30,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "giraffas-he-man",
-    title: "Giraffas + He-Man",
-    description:
-      "Analê Garcia e Yury assinaram a criação da campanha que levou Mestres do Universo, uma das franquias de maior sucesso dos anos 80, para as GiraSurpresas do Giraffas. A ação celebrou a estreia do novo filme da franquia nos cinemas brasileiros, em 4 de junho.\n\nCom o conceito “Quem tem a força, prefere comida de verdade”, a dupla deu continuidade à estratégia da rede de trazer para o dia a dia dos consumidores personagens que marcaram época.",
-    category: "Publicidade",
-    year: "2026",
-    client: "Giraffas",
-    credits: [
-      { role: "Agência", name: "Baila" },
-      { role: "Direção Criativa", name: "Paulo Pejon e Sidão Freitas" },
-      { role: "Criação", name: "Analê Garcia e Yury" },
-    ],
-    cover: "/resources/Work 9/giraffas-heman-kv.png",
-    media: [
-      { type: "image", src: "/resources/Work 9/giraffas-heman-kv.png" },
-      {
-        type: "video",
-        src: "/resources/Work 9/giraffas-heman-cinema.mp4",
-        layout: "wide",
-      },
-      // Trem da Alegria
-      { type: "instagram", src: "https://www.instagram.com/p/DaBocyIPEUW/embed" },
-      // GiraSurpresas
-      { type: "instagram", src: "https://www.instagram.com/p/DYfrlfFP0NK/embed" },
-    ],
-  },
-  {
     id: "guarana-jesus-campanha",
     title: "Guaraná Jesus 95 anos - Campanha",
     description:
@@ -166,6 +139,33 @@ export const projects: Project[] = [
       { type: "image", src: "/resources/Work 6/splenda-todositens.png" },
       { type: "image", src: "/resources/Work 6/carta_amarela.png" },
       { type: "image", src: "/resources/Work 6/splenda-carta-azul.png" },
+    ],
+  },
+  {
+    id: "giraffas-he-man",
+    title: "Giraffas + He-Man",
+    description:
+      "Analê Garcia e Yury assinaram a criação da campanha que levou Mestres do Universo, uma das franquias de maior sucesso dos anos 80, para as GiraSurpresas do Giraffas. A ação celebrou a estreia do novo filme da franquia nos cinemas brasileiros, em 4 de junho.\n\nCom o conceito “Quem tem a força, prefere comida de verdade”, a dupla deu continuidade à estratégia da rede de trazer para o dia a dia dos consumidores personagens que marcaram época.",
+    category: "Publicidade",
+    year: "2026",
+    client: "Giraffas",
+    credits: [
+      { role: "Agência", name: "Baila" },
+      { role: "Direção Criativa", name: "Paulo Pejon e Sidão Freitas" },
+      { role: "Criação", name: "Analê Garcia e Yury" },
+    ],
+    cover: "/resources/Work 9/giraffas-heman-kv.png",
+    media: [
+      { type: "image", src: "/resources/Work 9/giraffas-heman-kv.png" },
+      {
+        type: "video",
+        src: "/resources/Work 9/giraffas-heman-cinema.mp4",
+        layout: "wide",
+      },
+      // Trem da Alegria
+      { type: "instagram", src: "https://www.instagram.com/p/DaBocyIPEUW/embed" },
+      // GiraSurpresas
+      { type: "instagram", src: "https://www.instagram.com/p/DYfrlfFP0NK/embed" },
     ],
   },
   {
