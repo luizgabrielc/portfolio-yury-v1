@@ -36,13 +36,13 @@ export default function AboutPage() {
         <footer className="relative z-10 px-6 py-8 bg-black text-white border-t border-white/20">
           <div className="flex items-center justify-between font-bootzy text-xs tracking-[0.15em] uppercase">
             <Link
-              href="mailto:placeholder@email.com"
+              href="mailto:artdoyury@gmail.com"
               className="hover:opacity-70 transition-opacity"
             >
               LET&apos;S CREATE TOGETHER
             </Link>
             <Link
-              href="https://linkedin.com/in/placeholder"
+              href="https://linkedin.com/in/hyagoyury"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:opacity-70 transition-opacity"

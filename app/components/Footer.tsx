@@ -65,7 +65,7 @@ export default function Footer({
       className={`flex items-center justify-between w-full font-bootzy text-[#010103] ${className}`}
     >
       <Link
-        href="mailto:placeholder@email.com"
+        href="mailto:artdoyury@gmail.com"
         target="_blank"
         rel="noopener noreferrer"
         className="rollover-container text-xs tracking-[0.15em] uppercase"
@@ -76,7 +76,7 @@ export default function Footer({
         </span>
       </Link>
       <Link
-        href="https://linkedin.com/in/placeholder"
+        href="https://linkedin.com/in/hyagoyury"
         target="_blank"
         rel="noopener noreferrer"
         className="rollover-container text-xs tracking-[0.15em] uppercase"

@@ -159,7 +159,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   </span>
                 </div>
               </Link>
-              <Link href="mailto:placeholder@email.com" className="block group">
+              <Link href="mailto:artdoyury@gmail.com" className="block group">
                 <div className="flex items-baseline gap-4">
                   <MagnifyText 
                     text="Got a brief?"
@@ -171,7 +171,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </div>
               </Link>
               <Link
-                href="https://linkedin.com/in/placeholder"
+                href="https://linkedin.com/in/hyagoyury"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block group"
@@ -193,13 +193,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <footer className="pt-8 border-t border-[#010103]/10 mt-16">
             <div className="flex items-center justify-between font-bootzy text-xs tracking-[0.15em] uppercase text-[#010103]">
               <Link
-                href="mailto:placeholder@email.com"
+                href="mailto:artdoyury@gmail.com"
                 className="hover:opacity-70 transition-opacity"
               >
                 LET&apos;S CREATE TOGETHER
               </Link>
               <Link
-                href="https://linkedin.com/in/placeholder"
+                href="https://linkedin.com/in/hyagoyury"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:opacity-70 transition-opacity"

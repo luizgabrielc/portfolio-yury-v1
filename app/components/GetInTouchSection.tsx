@@ -38,7 +38,7 @@ export default function GetInTouchSection() {
           </Link>
 
           {/* Email */}
-          <Link href="mailto:placeholder@email.com" className="block group">
+          <Link href="mailto:artdoyury@gmail.com" className="block group">
             <div className="flex items-baseline gap-4">
               <MagnifyText 
                 text="Got a brief?"
@@ -52,7 +52,7 @@ export default function GetInTouchSection() {
 
           {/* LinkedIn */}
           <Link
-            href="https://linkedin.com/in/placeholder"
+            href="https://linkedin.com/in/hyagoyury"
             target="_blank"
             rel="noopener noreferrer"
             className="block group"

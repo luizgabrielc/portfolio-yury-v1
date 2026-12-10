@@ -22,7 +22,7 @@ export default function GetInTouchLanding() {
               </span>
             </div>
           </Link>
-          <Link href="mailto:placeholder@email.com" className="block group">
+          <Link href="mailto:artdoyury@gmail.com" className="block group">
             <div className="flex items-baseline gap-4">
               <MagnifyText 
                 text="Got a brief?"
@@ -34,7 +34,7 @@ export default function GetInTouchLanding() {
             </div>
           </Link>
           <Link
-            href="https://linkedin.com/in/placeholder"
+            href="https://linkedin.com/in/hyagoyury"
             target="_blank"
             rel="noopener noreferrer"
             className="block group"
@@ -56,13 +56,13 @@ export default function GetInTouchLanding() {
       <footer className="pt-8 border-t border-white/20 mt-16">
         <div className="flex items-center justify-between font-bootzy text-xs tracking-[0.15em] uppercase text-white">
           <Link
-            href="mailto:placeholder@email.com"
+            href="mailto:artdoyury@gmail.com"
             className="hover:opacity-70 transition-opacity"
           >
             LET&apos;S CREATE TOGETHER
           </Link>
           <Link
-            href="https://linkedin.com/in/placeholder"
+            href="https://linkedin.com/in/hyagoyury"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:opacity-70 transition-opacity"
