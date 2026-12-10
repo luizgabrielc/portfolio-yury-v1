@@ -8,6 +8,15 @@ interface ProjectMediaProps {
   hero?: boolean;
 }
 
+const FRAMES = {
+  default: "aspect-video",
+  full: "aspect-video",
+  wide: "aspect-[2.39/1]",
+  vertical: "aspect-[9/16]",
+  portrait: "aspect-[4/5]",
+  contain: "aspect-[4/3]",
+} as const;
+
 const IFRAME_ALLOW =
   "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
 
@@ -28,15 +37,16 @@ export default function ProjectMedia({ media, alt, hero = false }: ProjectMediaP
     );
   }
 
-  const wide = media.layout === "wide";
-  const frame = wide ? "aspect-[2.39/1]" : "aspect-video";
+  const frame = FRAMES[media.layout ?? "default"];
+  const fit = media.layout === "wide" || media.layout === "contain" ? "object-contain" : "object-cover";
 
   return (
     <div className={`relative w-full ${frame}`}>
       {media.type === "video" ? (
         <video
           src={media.src}
-          className={`w-full h-full bg-black ${wide ? "object-contain" : "object-cover"} ${rounded}`}
+          className={`absolute inset-0 w-full h-full bg-black ${fit} ${rounded}`}
+          poster={media.poster}
           controls
           playsInline
           preload="metadata"
@@ -45,7 +55,7 @@ export default function ProjectMedia({ media, alt, hero = false }: ProjectMediaP
         <iframe
           src={media.src}
           title={alt}
-          className={`w-full h-full ${rounded}`}
+          className={`absolute inset-0 w-full h-full ${rounded}`}
           allowFullScreen
           allow={IFRAME_ALLOW}
         />
@@ -54,7 +64,7 @@ export default function ProjectMedia({ media, alt, hero = false }: ProjectMediaP
           src={media.src}
           alt={alt}
           fill
-          className={`object-cover ${rounded}`}
+          className={`${fit} ${media.layout === "contain" ? "mix-blend-multiply" : ""} ${rounded}`}
           priority={hero}
         />
       )}

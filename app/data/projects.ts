@@ -4,8 +4,18 @@ import Link from "next/link";
 export interface MediaItem {
   type: "image" | "video" | "youtube" | "instagram";
   src: string;
-  /** "wide" ocupa a linha inteira da galeria, em proporção de cinema (2.39:1). */
-  layout?: "wide";
+  /**
+   * Moldura da mídia na galeria:
+   * - "wide": linha inteira, proporção de cinema (2.39:1);
+   * - "full": linha inteira, 16:9;
+   * - "vertical": 9:16 (Reels, Stories);
+   * - "portrait": 4:5 (feed do Instagram);
+   * - "contain": 4:3 sem cortar a imagem (peças com fundo transparente).
+   * Sem valor, usa 16:9 com corte.
+   */
+  layout?: "wide" | "full" | "vertical" | "portrait" | "contain";
+  /** Imagem exibida no vídeo antes do play. */
+  poster?: string;
 }
 
 export interface ProjectCredit {
@@ -238,6 +248,153 @@ export const projects: Project[] = [
       { type: "image", src: "/resources/Work 8/d1ba8a196527723.6621865fa8fb3.png" },
       { type: "image", src: "/resources/Work 8/e98b6d196527723.662196ce1b716.png" },
       { type: "video", src: "/resources/Work 8/Creative La Madre.mp4" },
+    ],
+  },
+  {
+    id: "giraffas-ancho",
+    title: "Giraffas + Ancho",
+    description:
+      "Analê Garcia e Yury assinaram a criação da campanha que levou o clima da Copa do Mundo para o cardápio do Giraffas.\n\nCom o conceito “Seleção de verdade”, a dupla tratou os novos pratos como os titulares da rede. Bisteca Suína, Churrasco de Ancho e Bife Ancho entraram em campo como reforços do time, unindo a paixão do brasileiro pelo futebol e pela comida de verdade.\n\nA campanha se desdobrou em peças para redes sociais, mídia off e materiais de ponto de venda, como o cardápio dos restaurantes.",
+    category: "Publicidade",
+    year: "2026",
+    client: "Giraffas",
+    credits: [
+      { role: "Agência", name: "Baila" },
+      { role: "Direção Criativa", name: "Paulo Pejon e Sidão Freitas" },
+      { role: "Criação", name: "Analê Garcia e Yury" },
+    ],
+    cover: "/resources/Work 10/cover.jpg",
+    media: [
+      { type: "image", src: "/resources/Work 10/cover.jpg" },
+      { type: "video", src: "/resources/Work 10/ancho-emcampo-reels.mp4", layout: "vertical", poster: "/resources/Work 10/ancho-emcampo-reels-poster.jpg" },
+      { type: "video", src: "/resources/Work 10/ancho-churrasquito-bisteca.mp4", layout: "portrait", poster: "/resources/Work 10/ancho-churrasquito-bisteca-poster.jpg" },
+    ],
+  },
+  {
+    id: "giraffas-leite-moca",
+    title: "Giraffas + Leite Moça",
+    description:
+      "Analê Garcia e Yury assinaram a criação da campanha que lançou a parceria entre o Giraffas e a Nestlé: uma linha de sobremesas feitas com Leite Moça, disponível nos restaurantes da rede em todo o Brasil.\n\nA linha teve três opções, o Sundae, a Casquinha Recheada e o Milk-shake. Todas combinavam sorvete, leite condensado Moça e morangos em calda. O lançamento fez parte do movimento de inovação do Giraffas, que vinha ampliando suas parcerias com marcas conhecidas do público para transformar produtos familiares em pausas doces, rápidas e acessíveis.",
+    category: "Publicidade",
+    year: "2026",
+    client: "Giraffas",
+    credits: [
+      { role: "Agência", name: "Baila" },
+      { role: "Direção Criativa", name: "Paulo Pejon e Sidão Freitas" },
+      { role: "Criação", name: "Analê Garcia e Yury" },
+    ],
+    cover: "/resources/Work 11/cover.jpg",
+    media: [
+      { type: "image", src: "/resources/Work 11/cover.jpg" },
+      { type: "video", src: "/resources/Work 11/leite-moca-estetica.mp4", layout: "vertical", poster: "/resources/Work 11/leite-moca-estetica-poster.jpg" },
+      { type: "image", src: "/resources/Work 11/leite-moca-kv.jpg", layout: "vertical" },
+    ],
+  },
+  {
+    id: "giraffas-passatempo",
+    title: "Giraffas + Passatempo",
+    description:
+      "Analê Garcia e Yury assinaram a criação da campanha que lançou a parceria entre o Giraffas e o Passatempo, tradicional biscoito da Nestlé presente na infância de muitos brasileiros.\n\nA linha trouxe três sobremesas exclusivas: Casquinha Recheada, Sundae e Milk-Shake. Todas levavam a tradicional massa de baunilha do Giraffas, calda de chocolate e, para finalizar, biscoito Passatempo.\n\nA dupla apostou na memória afetiva do biscoito para criar uma experiência divertida, capaz de conversar com todas as idades e trazer de volta o gostinho da infância.",
+    category: "Publicidade",
+    year: "2026",
+    client: "Giraffas",
+    credits: [
+      { role: "Agência", name: "Baila" },
+      { role: "Direção Criativa", name: "Paulo Pejon e Sidão Freitas" },
+      { role: "Criação", name: "Analê Garcia e Yury" },
+    ],
+    cover: "/resources/Work 12/cover.jpg",
+    media: [
+      { type: "image", src: "/resources/Work 12/cover.jpg" },
+      { type: "video", src: "/resources/Work 12/passatempo-tacabando.mp4", layout: "vertical", poster: "/resources/Work 12/passatempo-tacabando-poster.jpg" },
+      { type: "video", src: "/resources/Work 12/passatempo-tela-final.mp4", layout: "vertical", poster: "/resources/Work 12/passatempo-tela-final-poster.jpg" },
+    ],
+  },
+  {
+    id: "giraffas-acao-oscar",
+    title: "Giraffas - Ação Oscar",
+    description:
+      "Analê Garcia e Yury assinaram a criação da ação que conectou o Giraffas a um dos assuntos mais comentados do país: a indicação de O Agente Secreto ao Oscar.\n\nCom o conceito “O Brasil tem o molho e o Giraffas tem a melhor maionese do Brasil”, a dupla aproveitou o orgulho nacional em torno do filme para colocar em destaque um dos produtos mais queridos da rede. A ação teve influenciadores, uma promoção especial da maionese e vídeo hero que rodou em diversos veículos de mídia.",
+    category: "Publicidade",
+    year: "2026",
+    client: "Giraffas",
+    credits: [
+      { role: "Agência", name: "Baila" },
+      { role: "Direção Criativa", name: "Paulo Pejon e Sidão Freitas" },
+      { role: "Criação", name: "Analê Garcia e Yury" },
+    ],
+    cover: "/resources/Work 16/cover.jpg",
+    media: [
+      { type: "image", src: "/resources/Work 16/cover.jpg" },
+      { type: "image", src: "/resources/Work 16/oscar-maionese-cortina.jpg", layout: "portrait" },
+      { type: "image", src: "/resources/Work 16/oscar-agente-ganha.jpg", layout: "portrait" },
+    ],
+  },
+  {
+    id: "giraffas-estrela",
+    title: "Giraffas + Estrela",
+    description:
+      "Analê Garcia e Yury assinaram a criação da campanha que uniu o Giraffas à Estrela, uma das fabricantes de brinquedos mais tradicionais do Brasil. A parceria levou jogos clássicos para os combos infantis como brindes exclusivos.\n\nA coleção reuniu seis itens inspirados em brinquedos que marcaram a infância de muitas gerações: Mini Genius, Cara a Cara, Pula Pirata (com a mascote do Giraffas no papel do pirata), Cai Não Cai, Tapa Certo e Aquaplay.\n\nO destaque foi o Cara a Cara. As cartinhas do jogo traziam os nomes de colaboradores com mais de dez anos de Giraffas, uma homenagem a quem ajudou a construir a história da rede ao longo das últimas décadas.",
+    category: "Publicidade",
+    year: "2026",
+    client: "Giraffas",
+    credits: [
+      { role: "Agência", name: "Baila" },
+      { role: "Direção Criativa", name: "Paulo Pejon e Sidão Freitas" },
+      { role: "Criação", name: "Analê Garcia e Yury" },
+    ],
+    cover: "/resources/Work 15/cover.jpg",
+    media: [
+      { type: "image", src: "/resources/Work 15/cover.jpg" },
+      { type: "image", src: "/resources/Work 15/estrela-pula-pirata.png", layout: "contain" },
+      { type: "image", src: "/resources/Work 15/estrela-cara-a-cara.png", layout: "contain" },
+      { type: "image", src: "/resources/Work 15/estrela-mini-genius.png", layout: "contain" },
+      { type: "image", src: "/resources/Work 15/estrela-tapa-certo.png", layout: "contain" },
+      { type: "image", src: "/resources/Work 15/estrela-aquaplay.png", layout: "contain" },
+    ],
+  },
+  {
+    id: "giraffas-de-volta-para-o-futuro",
+    title: "Giraffas + De Volta para o Futuro",
+    description:
+      "Analê Garcia e Yury assinaram a criação da campanha que lançou a coleção de GiraSurpresas do Giraffas inspirada em De Volta para o Futuro, uma das histórias mais icônicas da cultura pop.\n\nA dupla partiu do conceito “De Volta para o Futuro: viaje no tempo com o Giraffas” e apostou na nostalgia e no universo da trilogia. A campanha conversou com quem cresceu assistindo aos filmes e guardava memórias afetivas deles, e também convidou novos fãs a entrar nessa história.\n\nPara levar a viagem no tempo ao público, a campanha teve ativações digitais e ação com influenciadores, além de sustentação off.",
+    category: "Publicidade",
+    year: "2026",
+    client: "Giraffas",
+    credits: [
+      { role: "Agência", name: "Baila" },
+      { role: "Direção Criativa", name: "Paulo Pejon e Sidão Freitas" },
+      { role: "Criação", name: "Analê Garcia e Yury" },
+    ],
+    cover: "/resources/Work 13/cover.jpg",
+    media: [
+      { type: "image", src: "/resources/Work 13/cover.jpg" },
+      { type: "video", src: "/resources/Work 13/dvpf-ligue.mp4", layout: "vertical", poster: "/resources/Work 13/dvpf-ligue-poster.jpg" },
+      { type: "video", src: "/resources/Work 13/dvpf-maquina-do-futuro.mp4", layout: "vertical", poster: "/resources/Work 13/dvpf-maquina-do-futuro-poster.jpg" },
+      { type: "video", src: "/resources/Work 13/dvpf-pause.mp4", layout: "vertical", poster: "/resources/Work 13/dvpf-pause-poster.jpg" },
+      { type: "video", src: "/resources/Work 13/dvpf-de-volta-ao-passado.mp4", layout: "vertical", poster: "/resources/Work 13/dvpf-de-volta-ao-passado-poster.jpg" },
+    ],
+  },
+  {
+    id: "giraffas-oportunidades",
+    title: "Oportunidades",
+    description:
+      "Com uma visão social first e de always on, Analê Garcia e Yury transformaram datas e assuntos do momento em conteúdo para o Giraffas, como o Dia do Orgulho, o show da Shakira em Copacabana, o Dia das Mães e a Copa do Mundo.\n\nO resultado foi uma marca presente no dia a dia do público, conectada ao que estava acontecendo e pronta para aproveitar cada momento.",
+    category: "Publicidade",
+    year: "2026",
+    client: "Giraffas",
+    credits: [
+      { role: "Agência", name: "Baila" },
+      { role: "Direção Criativa", name: "Paulo Pejon e Sidão Freitas" },
+      { role: "Criação", name: "Analê Garcia e Yury" },
+    ],
+    cover: "/resources/Work 14/cover.jpg",
+    media: [
+      { type: "image", src: "/resources/Work 14/cover.jpg" },
+      { type: "video", src: "/resources/Work 14/dia-das-maes.mp4", layout: "vertical", poster: "/resources/Work 14/dia-das-maes-poster.jpg" },
+      { type: "video", src: "/resources/Work 14/dia-do-orgulho.mp4", layout: "vertical", poster: "/resources/Work 14/dia-do-orgulho-poster.jpg" },
+      { type: "image", src: "/resources/Work 14/dia-dos-namorados.jpg", layout: "portrait" },
+      { type: "instagram", src: "https://www.instagram.com/p/DbBNl6ykQGu/embed" },
     ],
   },
 ];

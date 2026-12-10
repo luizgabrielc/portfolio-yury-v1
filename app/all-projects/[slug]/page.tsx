@@ -15,6 +15,14 @@ interface ProjectPageProps {
 }
 
 // Generate static params for all projects
+/** Colunas da galeria conforme a quantidade de mídias, para não deixar buracos nem esticar vídeos verticais. */
+function galleryClasses(count: number): string {
+  if (count === 1) return "grid grid-cols-1 gap-6 max-w-md mx-auto";
+  if (count === 2) return "grid grid-cols-1 md:grid-cols-2 gap-6 lg:max-w-4xl lg:mx-auto";
+  if (count === 4) return "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6";
+  return "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6";
+}
+
 export async function generateStaticParams() {
   return projects.map((project) => ({
     slug: project.id,
@@ -31,6 +39,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const projectIndex = projects.findIndex((p) => p.id === slug);
   const otherProjects = getOtherProjects(slug, 3);
+  // Palavras longas (ex.: OPORTUNIDADES) não cabem em 390 px no tamanho padrão do título.
+  const hasLongWord = project.title.split(" ").some((word) => word.length >= 12);
 
   return (
     <div className="min-h-screen bg-[#f6f3ec]">
@@ -39,16 +49,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <main className="pt-24">
         {/* Hero section */}
         <section className="px-6 py-12">
-          <div className="flex items-start justify-between mb-8">
+          <div className="flex flex-wrap items-start justify-between gap-x-4 mb-8">
             <div>
               <span className="font-bootzy text-xs tracking-[0.15em] uppercase text-[#010103] mb-4 block">
                 {project.category.toUpperCase()}
               </span>
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-roc-grotesk font-bold tracking-tight text-[#010103]">
+              <h1 className={`${hasLongWord ? "text-[2rem]" : "text-5xl"} sm:text-5xl md:text-7xl lg:text-8xl font-roc-grotesk font-bold tracking-tight text-[#010103]`}>
                 {project.title.toUpperCase()}
               </h1>
             </div>
-            <span className="font-roc-grotesk text-4xl md:text-6xl text-[#010103]">
+            <span className="ml-auto font-roc-grotesk text-4xl md:text-6xl text-[#010103]">
               ({projectIndex + 1})
             </span>
           </div>
@@ -103,11 +113,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Media gallery */}
         {project.media.length > 1 && (
           <section className="px-6 py-8 bg-[#f6f3ec]">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className={galleryClasses(project.media.length - 1)}>
               {project.media.slice(1).map((media, index) => (
                 <div
                   key={index}
-                  className={media.layout === "wide" ? "md:col-span-2 lg:col-span-3" : ""}
+                  className={media.layout === "wide" || media.layout === "full" ? "md:col-span-full" : ""}
                 >
                   <ProjectMedia
                     media={media}
